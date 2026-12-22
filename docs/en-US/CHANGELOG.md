@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.5.7] - 2026-12-22
+
+### Added
+
+- View client `hydrate` forwards `when` (`load`, `idle`, `visible`,
+  `interaction`) to `@dreamer/view`. Omitting it, or passing `load`, still
+  hydrates in the current call. The component tree is built inside the function
+  passed to view, so a deferred `when` also waits to call the component.
+  `unmount` before that moment cancels the wait. `createReactiveRootHydrate`
+  does not accept `when`. React and Preact ignore the field. The default
+  `mismatchMode` remains `continue`.
+
+### Changed
+
+- **Dependencies**: `@dreamer/view` `^3.1.2` → `^3.2.0`; `@dreamer/i18n`
+  `^1.1.2` → `^1.1.3`; `@dreamer/runtime-adapter` `^1.2.2` → `^1.2.4`;
+  `@dreamer/test` `^1.2.4` → `^1.2.6`; `preact` `^11.2.0` → `^11.3.0`; `tsx`
+  `^4.23.15` → `^4.23.16`.
+
 ## [1.5.6] - 2026-11-17
 
 ### Removed

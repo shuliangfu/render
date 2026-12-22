@@ -709,25 +709,13 @@ See [TEST_REPORT.md](./docs/en-US/TEST_REPORT.md) for details.
 
 ## 📋 Changelog
 
-**v1.5.6** (2026-11-17): **Removed** automatic `window.__DATA__` injection.
-**Changed** `@dreamer/view` → `^3.1.2`.
-
-**v1.5.5** (2026-11-15): **Changed** `@dreamer/view` → `^3.1.0`.
-
-**v1.5.4** (2026-11-15): **Changed** `@dreamer/view` → `^3.0.6`, `preact` →
-`^11.2.0`, `@dreamer/test` → `^1.2.4`.
-
-**v1.5.3** (2026-11-06): **Changed** `@dreamer/view` → `^3.0.4`.
-
-**v1.5.2** (2026-11-06): **Changed** `@dreamer/view` → `^3.0.3`.
-
-**v1.5.1** (2026-11-06): **Changed** `@dreamer/view` → `^3.0.2`.
-
-**v1.5.0** (2026-11-05): **Changed** `preact` → `^11.1.1` with
-`preact-render-to-string@6.8.2` (Preact 11 VNode marker); `@dreamer/view`
-`^3.0.1`; `happy-dom` `^21`. Browser fixture uses import-map `preact` (no hard
-pin to 10.x). Full history: [CHANGELOG.md](./docs/en-US/CHANGELOG.md). Test
-report: [TEST_REPORT.md](./docs/en-US/TEST_REPORT.md).
+**v1.5.7** (2026-12-22): **Added** view `hydrate` `when` (`idle` / `visible` /
+`interaction`). Omitting `when` still hydrates immediately. **Changed**
+`@dreamer/view` → `^3.2.0`, `@dreamer/i18n` → `^1.1.3`,
+`@dreamer/runtime-adapter` → `^1.2.4`, `@dreamer/test` → `^1.2.6`, `preact` →
+`^11.3.0`, `tsx` → `^4.23.16`. Full history:
+[CHANGELOG.md](./docs/en-US/CHANGELOG.md). Test report:
+[TEST_REPORT.md](./docs/en-US/TEST_REPORT.md).
 
 ---
 

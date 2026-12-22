@@ -713,24 +713,11 @@ interface PerformanceMetrics {
 
 ## 📋 变更日志
 
-**v1.5.6**（2026-11-17）：**移除** 自动注入 `window.__DATA__`。**变更**
-`@dreamer/view` → `^3.1.2`。
-
-**v1.5.5**（2026-11-15）：**变更** `@dreamer/view` → `^3.1.0`。
-
-**v1.5.4**（2026-11-15）：**变更** `@dreamer/view` → `^3.0.6`，`preact` →
-`^11.2.0`，`@dreamer/test` → `^1.2.4`。
-
-**v1.5.3**（2026-11-06）：**变更** `@dreamer/view` → `^3.0.4`。
-
-**v1.5.2**（2026-11-06）：**变更** `@dreamer/view` → `^3.0.3`。
-
-**v1.5.1**（2026-11-06）：**变更** `@dreamer/view` → `^3.0.2`。
-
-**v1.5.0**（2026-11-05）：**变更** `preact` → `^11.1.1`，配
-`preact-render-to-string@6.8.2`（Preact 11 VNode 标记）；`@dreamer/view`
-`^3.0.1`；`happy-dom` `^21`。浏览器 fixture 改走 import map 的 `preact`（不再
-硬钉 10.x）。完整历史见 [CHANGELOG.md](./CHANGELOG.md)；测试报告见
+**v1.5.7**（2026-12-22）：**新增** view `hydrate` 的 `when`（`idle` / `visible`
+/ `interaction`）。省略 `when` 仍立刻水合。**变更** `@dreamer/view` →
+`^3.2.0`，`@dreamer/i18n` → `^1.1.3`，`@dreamer/runtime-adapter` →
+`^1.2.4`，`@dreamer/test` → `^1.2.6`，`preact` → `^11.3.0`，`tsx` →
+`^4.23.16`。完整历史见 [CHANGELOG.md](./CHANGELOG.md)；测试报告见
 [TEST_REPORT.md](./TEST_REPORT.md)。
 
 ---

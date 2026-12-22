@@ -7,6 +7,23 @@
 
 ---
 
+## [1.5.7] - 2026-12-22
+
+### 新增
+
+- View 客户端 `hydrate` 把 `when`（`load`、`idle`、`visible`、`interaction`）
+  交给 `@dreamer/view`。省略或传入 `load` 时，仍在本次调用里水合。组件树在交给
+  view 的函数内创建，因此推迟的 `when` 也会等到那时才调用组件。时机到达前
+  `unmount` 会取消等待。`createReactiveRootHydrate` 不接收 `when`。React 与
+  Preact 忽略该字段。默认 `mismatchMode` 仍是 `continue`。
+
+### 变更
+
+- **依赖**：`@dreamer/view` `^3.1.2` → `^3.2.0`；`@dreamer/i18n` `^1.1.2` →
+  `^1.1.3`；`@dreamer/runtime-adapter` `^1.2.2` → `^1.2.4`；`@dreamer/test`
+  `^1.2.4` → `^1.2.6`；`preact` `^11.2.0` → `^11.3.0`；`tsx` `^4.23.15` →
+  `^4.23.16`。
+
 ## [1.5.6] - 2026-11-17
 
 ### 移除
