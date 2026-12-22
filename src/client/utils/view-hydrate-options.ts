@@ -9,6 +9,7 @@
 
 import type {
   HydrationOptions,
+  ViewHydrateWhen,
   ViewHydrationBinding,
   ViewHydrationMismatch,
   ViewHydrationMismatchMode,
@@ -20,6 +21,11 @@ export interface ResolvedViewHydrateOptions {
   mismatchMode: ViewHydrationMismatchMode;
   warnMismatch?: boolean;
   onMismatch?: (info: ViewHydrationMismatch) => void;
+  /**
+   * 仅在调用方传入时带上。省略则不写该字段，view 仍立刻水合。
+   * `createReactiveRootHydrate` 不读它：那条路径是认领标记后马上绑定响应式树。
+   */
+  when?: ViewHydrateWhen;
 }
 
 /** HydrationOptions／createReactiveRootHydrate 第四参共用的 view 水合字段 */
@@ -32,7 +38,7 @@ export type ViewHydrateOptionFields = Pick<
  * 解析 view 水合选项：缺省 `mismatchMode` → `"continue"`；缺省 `bindings` → `[]`。
  */
 export function resolveViewHydrateOptions(
-  options: ViewHydrateOptionFields = {},
+  options: ViewHydrateOptionFields & { when?: ViewHydrateWhen } = {},
 ): ResolvedViewHydrateOptions {
   const resolved: ResolvedViewHydrateOptions = {
     bindings: options.bindings ?? [],
@@ -43,6 +49,9 @@ export function resolveViewHydrateOptions(
   }
   if (options.onMismatch) {
     resolved.onMismatch = options.onMismatch;
+  }
+  if (options.when !== undefined) {
+    resolved.when = options.when;
   }
   return resolved;
 }

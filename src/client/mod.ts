@@ -25,6 +25,7 @@ export type {
   LayoutComponent,
   PerformanceMetrics,
   PerformanceOptions,
+  ViewHydrateWhen,
   ViewHydrationBinding,
   ViewHydrationMismatch,
   ViewHydrationMismatchMode,

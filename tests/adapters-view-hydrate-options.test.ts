@@ -47,6 +47,17 @@ describe("resolveViewHydrateOptions", () => {
     expect(opts.bindings).toBe(bindings);
     expect(opts.warnMismatch).toBe(false);
     expect(opts.onMismatch).toBe(onMismatch);
+    expect(opts.when).toBeUndefined();
+  });
+
+  it("传入 when 时原样附上，省略时不写该字段", () => {
+    expect(resolveViewHydrateOptions({}).when).toBeUndefined();
+    expect(resolveViewHydrateOptions({ when: "idle" }).when).toBe("idle");
+    expect(resolveViewHydrateOptions({ when: "visible" }).when).toBe("visible");
+    expect(resolveViewHydrateOptions({ when: "interaction" }).when).toBe(
+      "interaction",
+    );
+    expect(resolveViewHydrateOptions({ when: "load" }).when).toBe("load");
   });
 });
 
@@ -135,6 +146,56 @@ describe("view hydrate 选项透传", () => {
       onMismatch: (info) => mismatches.push(info),
     });
     expect(mismatches[0]?.id).toBe("hybrid-miss");
+    result.unmount();
+  });
+
+  it("when interaction：组件等到 pointerdown 才执行，取消后不再执行", () => {
+    const container = setupSsrContainer("<p>server</p>");
+    let built = 0;
+    function LatePage() {
+      built++;
+      return jsx("p", { children: "client" }, undefined);
+    }
+    const result = hydrate({
+      engine: "view",
+      component: LatePage,
+      container,
+      when: "interaction",
+    });
+    expect(built).toBe(0);
+    expect(container.textContent).toContain("server");
+    result.unmount();
+    container.dispatchEvent(new Event("pointerdown"));
+    expect(built).toBe(0);
+
+    const again = hydrate({
+      engine: "view",
+      component: LatePage,
+      container,
+      when: "interaction",
+    });
+    container.dispatchEvent(new Event("pointerdown"));
+    expect(built).toBe(1);
+    expect(container.textContent).toContain("client");
+    again.unmount();
+  });
+
+  it("view-hybrid when interaction 同样推迟组件", () => {
+    const container = setupSsrContainer("<p>server</p>");
+    let built = 0;
+    function LatePage() {
+      built++;
+      return jsx("p", { children: "client" }, undefined);
+    }
+    const result = hybridHydrate({
+      engine: "view",
+      component: LatePage,
+      container,
+      when: "interaction",
+    });
+    expect(built).toBe(0);
+    container.dispatchEvent(new Event("pointerdown"));
+    expect(built).toBe(1);
     result.unmount();
   });
 

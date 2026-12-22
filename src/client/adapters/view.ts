@@ -10,7 +10,9 @@
  * 水合：view 3.0 R1／R3 省略 `mismatchMode` 时 DEV→assert／生产→remount；本适配器
  * **默认**显式 `mismatchMode: "continue"`（可通过 HydrationOptions 透传覆盖），保持 2.x
  * 容忍错位（SSR 节点保留；unmount 仅 dispose Owner）。`bindings`／`warnMismatch`／
- * `onMismatch` 一并透传；真编译器绑定表由 dweb 产出。
+ * `onMismatch`／`when` 一并透传；真编译器绑定表由 dweb 产出。
+ * `when` 省略或 `load` 仍在本次调用里水合。组件树放在交给 view 的函数里，
+ * `idle`／`visible`／`interaction` 才会连组件调用一起推迟。
  */
 
 import {
@@ -279,7 +281,7 @@ export function renderCSR(options: CSROptions): CSRRenderResult {
 /**
  * Hydrate server-rendered HTML with View engine.
  *
- * @param options - Hydration options: component, props, container, layouts, skipLayouts, errorHandler, performance, debug, mismatchMode, bindings, warnMismatch, onMismatch
+ * @param options - Hydration options: component, props, container, layouts, skipLayouts, errorHandler, performance, debug, mismatchMode, bindings, warnMismatch, onMismatch, when
  * @returns Result with unmount, update, instance, performance; on error returns object with unmount, instance
  * @throws If component invalid or container not found
  */
@@ -333,20 +335,24 @@ export function hydrate(options: HydrationOptions): CSRRenderResult {
       ? composeLayouts("view", component, props, layouts, shouldSkip)
       : { component, props };
 
-    const rootVNode = createComponentTree(
-      viewCreateElement,
-      componentConfig as { component: unknown; props: Record<string, unknown> },
-    ) as VNode;
-
     /**
      * `hydrate(() => vnode, container, opts)`：不先清空 SSR 节点，与 browser.hydrate 一致。
      * 默认 `mismatchMode: "continue"`（resolveViewHydrateOptions）——意图：对齐 2.x 容忍错位；
      * 不变量：未传严模式时 mismatch 不抛、不 remount；unmount 仅回收 Owner。
-     * 边界：bindings／warnMismatch／onMismatch／mismatchMode 均可由 HydrationOptions 覆盖；
+     * 边界：bindings／warnMismatch／onMismatch／mismatchMode／when 均可由 HydrationOptions 覆盖；
      * 为何不跟 3.0 省略默认：库层勿替应用决定 DEV 抛错或清空重挂。
+     * 组件树在 fn 内创建：省略 when 时 view 同步调用 fn，与原先当场建树一致；
+     * 传入 idle／visible／interaction 时，组件要等到该时机才执行。
      */
     let currentDispose = viewHydrate(
-      () => rootVNode,
+      () =>
+        createComponentTree(
+          viewCreateElement,
+          componentConfig as {
+            component: unknown;
+            props: Record<string, unknown>;
+          },
+        ) as VNode,
       containerElement,
       viewHydrateOpts,
     ) as ViewRootDispose;

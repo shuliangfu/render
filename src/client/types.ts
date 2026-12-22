@@ -117,6 +117,12 @@ export type ViewHydrationBinding = [number[], string];
  */
 export type ViewHydrationMismatchMode = "continue" | "assert" | "remount";
 
+/**
+ * When this view hydration runs. Same four values as `@dreamer/view` `HydrateWhen`.
+ * Omitted and `"load"` run in the current call. React and Preact ignore this field.
+ */
+export type ViewHydrateWhen = "load" | "idle" | "visible" | "interaction";
+
 /** Single binding-path resolution failure (view `HydrationMismatch` subset). */
 export interface ViewHydrationMismatch {
   id: string;
@@ -128,7 +134,7 @@ export interface ViewHydrationMismatch {
 /**
  * Hydration options.
  *
- * View-only fields (`mismatchMode` / `bindings` / `warnMismatch` / `onMismatch`)
+ * View-only fields (`mismatchMode` / `bindings` / `warnMismatch` / `onMismatch` / `when`)
  * forward to `@dreamer/view` `HydrateOptions`. Other engines ignore them.
  * **Default `mismatchMode` in view adapters is `"continue"`** (explicit), not view 3.0's
  * DEV-assert / prod-remount when omitted.
@@ -166,4 +172,10 @@ export interface HydrationOptions {
   warnMismatch?: boolean;
   /** View only: per-mismatch callback (telemetry). */
   onMismatch?: (info: ViewHydrationMismatch) => void;
+  /**
+   * View only: when to run this hydration. Omitted and `"load"` stay immediate.
+   * `"idle"` / `"visible"` / `"interaction"` defer the whole page, including the
+   * component call. Islands inside the page still use their own `when`.
+   */
+  when?: ViewHydrateWhen;
 }

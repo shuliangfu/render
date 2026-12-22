@@ -8,7 +8,8 @@
  * **导出：** hydrate、buildViewTree、createReactiveRoot、createReactiveRootHydrate
  *
  * 水合：与完整 view 适配器一致，默认 `mismatchMode: "continue"`，并透传
- * `bindings`／`warnMismatch`／`onMismatch`／显式严模式（view 3.0 R1／R3 省略时更严）。
+ * `bindings`／`warnMismatch`／`onMismatch`／`when`／显式严模式（view 3.0 R1／R3 省略时更严）。
+ * `when` 省略或 `load` 仍立刻水合；组件树在交给 view 的函数内创建。
  */
 
 import {
@@ -103,7 +104,7 @@ export { createReactiveRoot, createReactiveRootHydrate };
 /**
  * 用 View 引擎对服务端渲染的 HTML 做水合。
  *
- * @param options - 水合选项：component、props、container、layouts、skipLayouts、errorHandler、performance、debug、mismatchMode、bindings、warnMismatch、onMismatch
+ * @param options - 水合选项：component、props、container、layouts、skipLayouts、errorHandler、performance、debug、mismatchMode、bindings、warnMismatch、onMismatch、when
  * @returns 含 unmount、update、instance、performance 的结果；出错时返回含 unmount、instance 的对象
  * @throws 组件非法或容器未找到时抛出
  */
@@ -157,17 +158,20 @@ export function hydrate(options: HydrationOptions): CSRRenderResult {
       ? composeLayouts("view", component, props, layouts, shouldSkip)
       : { component, props };
 
-    const rootVNode = createComponentTree(
-      viewCreateElement,
-      componentConfig as { component: unknown; props: Record<string, unknown> },
-    ) as VNode;
-
     /**
-     * 默认 continue＋可透传 bindings／严模式（见 view.ts hydrate 与 resolveViewHydrateOptions）。
+     * 默认 continue＋可透传 bindings／严模式／when（见 view.ts hydrate 与 resolveViewHydrateOptions）。
      * hybrid 契约同「未传严模式时激活后保留 SSR 内容」。
+     * 组件树在 fn 内创建，推迟的 when 才会连组件调用一起推迟。
      */
     let currentDispose = viewHydrate(
-      () => rootVNode,
+      () =>
+        createComponentTree(
+          viewCreateElement,
+          componentConfig as {
+            component: unknown;
+            props: Record<string, unknown>;
+          },
+        ) as VNode,
       containerElement,
       viewHydrateOpts,
     ) as ViewRootDispose;
